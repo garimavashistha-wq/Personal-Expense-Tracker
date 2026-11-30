@@ -1,0 +1,103 @@
+# PERSONAL EXPENSE TRACKER
+# Python Mini Project
+
+expenses = []
+
+while True:
+
+    print("\n================================")
+    print("     PERSONAL EXPENSE TRACKER")
+    print("================================")
+    print("1. Add Expense")
+    print("2. View Expenses")
+    print("3. Total Spending")
+    print("4. Category Summary")
+    print("5. Exit")
+    print("================================")
+
+    choice = input("Enter your choice (1-5): ")
+
+    # OPTION 1: ADD EXPENSE
+    if choice == "1":
+
+        try:
+            amount = float(input("Enter expense amount: "))
+
+            if amount <= 0:
+                print("Amount must be greater than zero!")
+                continue
+
+            category = input("Enter category (Food/Travel/Shopping/Bills): ")
+            description = input("Enter description: ")
+
+            expense = {
+                "amount": amount,
+                "category": category,
+                "description": description
+            }
+
+            expenses.append(expense)
+
+            print("\nExpense added successfully!")
+
+        except ValueError:
+            print("Please enter a valid amount!")
+
+    # OPTION 2: VIEW EXPENSES
+    elif choice == "2":
+
+        if len(expenses) == 0:
+            print("\nNo expenses recorded yet!")
+
+        else:
+            print("\n------ ALL EXPENSES ------")
+
+            for i, item in enumerate(expenses, start=1):
+                print("\nExpense:", i)
+                print("Amount: ₹", item["amount"])
+                print("Category:", item["category"])
+                print("Description:", item["description"])
+
+    # OPTION 3: TOTAL SPENDING
+    elif choice == "3":
+
+        total = 0
+
+        for item in expenses:
+            total += item["amount"]
+
+        print("\nTotal Spending: ₹", format(total, ".2f"))
+
+    # OPTION 4: CATEGORY SUMMARY
+    elif choice == "4":
+
+        if len(expenses) == 0:
+            print("\nNo expenses available!")
+
+        else:
+            summary = {}
+
+            for item in expenses:
+
+                category = item["category"]
+                amount = item["amount"]
+
+                if category in summary:
+                    summary[category] += amount
+                else:
+                    summary[category] = amount
+
+            print("\n------ CATEGORY SUMMARY ------")
+
+            for category, total in summary.items():
+                print(category, ": ₹", format(total, ".2f"))
+
+    # OPTION 5: EXIT
+    elif choice == "5":
+
+        print("\nThank you for using Personal Expense Tracker!")
+        print("Have a nice day!")
+        break
+
+    else:
+        print("\nInvalid choice! Please enter a number from 1 to 5.")
